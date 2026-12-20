@@ -34,3 +34,24 @@ I need RAG.
 
 Don't trust absolute scores - compare them against each other.
 Changing the embedding model later = re-embed everything.
+
+
+## Session 2 — raw API call
+
+One LLM call = one HTTP POST. URL + headers + JSON body.
+Gemini response: candidates[0].content.parts[0].text
+                 candidates[0].finishReason   (STOP / MAX_TOKENS)
+                 usageMetadata.promptTokenCount / candidatesTokenCount
+
+"What is a linked list? Answer in one sentence." = 11 input, 30 output.
+Output cost 3x the input.
+
+finishReason matters: a cut-off answer looks identical to a complete one
+in code. First call I made LOOKED truncated - only the field told me it
+wasn't.
+
+Gemini field names differ from Claude's (finishReason vs stop_reason,
+usageMetadata vs usage). Claude removed temperature; Gemini still has it.
+-> this is why LLMClient wrapper exists.
+
+data["candidates"] KeyError if response is blocked -> use .get() in ask()
