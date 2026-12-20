@@ -17,3 +17,20 @@ SYLLABUS shatters into SY+LL+AB+US. Common words survive caps,
 rare words don't.
 Open thread: typo -> different tokens -> different embedding ->
 worse search. Comes back in Week 3.
+
+
+## Session 1 — embeddings
+
+model.encode() turns a sentence into 384 numbers = its address on a
+map of meaning. Similar meaning -> close dots.
+
+  "What topics are in Data Structures?"
+  vs "Course content: Unit 1 covers Arrays..."   0.479   (zero shared words)
+  vs "Last date for exam fee payment..."        -0.044
+
+How does it know? The training is already baked into the 90MB file.
+It knows general English. It knows NOTHING about JU. That gap is why
+I need RAG.
+
+Don't trust absolute scores - compare them against each other.
+Changing the embedding model later = re-embed everything.

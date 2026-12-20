@@ -7,7 +7,7 @@ texts = [
     "What is the sylabus?",
     "WHAT IS THE SYLLABUS?",
 ]
-enc = tiktoken.get_encoding("cl100k_base")
+enc = tiktoken.get_encoding("o200k_base")
 
 for text in texts:
     ids = enc.encode(text)
